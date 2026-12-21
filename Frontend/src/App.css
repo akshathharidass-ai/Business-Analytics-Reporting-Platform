@@ -10,53 +10,77 @@
 body {
   margin: 0;
   font-family: "Inter", "Segoe UI", Arial, sans-serif;
-  background: #f4f3ef;
-  color: #292e2b;
+  background: #f4f6f9;
+  color: #172b42;
 }
-
-/* ==============================
-   DASHBOARD
-============================== */
 
 .dashboard {
   max-width: 1400px;
   margin: auto;
-  padding: 35px;
+  padding: 32px;
 }
 
+/* ==============================
+   DASHBOARD HEADER
+============================== */
 
 .dashboard-header {
   background: #ffffff;
-  color: #252c28;
   padding: 30px 32px;
-  border-radius: 12px;
-  margin-bottom: 25px;
-  border: 1px solid #e5e5df;
-  box-shadow: 0 3px 12px rgba(35, 45, 38, 0.035);
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 12px rgba(15, 40, 70, 0.04);
+  border-top: 3px solid #1769aa;
 }
 
 .dashboard-header h1 {
-  color: #252c28 !important;
+  color: #102a43 !important;
   font-size: 27px;
-  font-weight: 650;
-  margin: 0 0 10px;
+  font-weight: 700;
   letter-spacing: -0.5px;
+  margin: 0 0 9px;
 }
 
 .dashboard-header p {
-  color: #737b74;
+  color: #718096;
   font-size: 14px;
-  margin-bottom: 16px;
+  margin: 0 0 17px;
+  line-height: 1.6;
 }
 
+/* ==============================
+   UPLOAD STATUS
+============================== */
+
 .status {
-  display: inline-block;
-  background: #eaf2ec;
-  color: #477a62;
+  display: inline-flex;
+  align-items: center;
   padding: 7px 12px;
   border-radius: 5px;
   font-size: 12px;
   font-weight: 600;
+  margin-top: 8px;
+}
+
+.status-ready {
+  background: #edf2f7;
+  color: #526579;
+}
+
+.status-processing {
+  background: #fff4df;
+  color: #a56b12;
+}
+
+.status-success {
+  background: #e6f6ed;
+  color: #16804a;
+}
+
+.status-error {
+  background: #fdecec;
+  color: #c03939;
 }
 
 /* ==============================
@@ -66,20 +90,19 @@ body {
 .upload-section,
 .chart-section {
   background: #ffffff;
-  padding: 26px;
-  border-radius: 12px;
-  margin-bottom: 25px;
-  border: 1px solid #e5e5df;
-  box-shadow: 0 3px 12px rgba(35, 45, 38, 0.035);
+  padding: 25px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 12px rgba(15, 40, 70, 0.035);
 }
 
 .upload-section h2,
 .chart-section h2 {
-  margin-top: 0;
-  margin-bottom: 22px;
-  color: #292e2b;
-  font-size: 19px;
-  font-weight: 600;
+  color: #17324d;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 20px;
 }
 
 /* ==============================
@@ -90,19 +113,26 @@ input[type="file"],
 input[type="text"],
 input[type="date"] {
   padding: 11px 13px;
-  border: 1px solid #d9ded9;
-  border-radius: 7px;
+  border: 1px solid #d5deea;
+  border-radius: 6px;
   background: #ffffff;
-  color: #292e2b;
-  font-size: 14px;
-  margin-right: 10px;
+  color: #263b50;
+  font-family: inherit;
+  font-size: 13px;
+  margin-right: 9px;
   margin-bottom: 12px;
   outline: none;
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
 }
 
 input:focus {
-  border-color: #477a62;
-  box-shadow: 0 0 0 3px rgba(71, 122, 98, 0.10);
+  border-color: #2680c2;
+  box-shadow: 0 0 0 3px rgba(38, 128, 194, 0.12);
+}
+
+input::placeholder {
+  color: #9aa9b8;
 }
 
 .history-search {
@@ -114,26 +144,30 @@ input:focus {
 ============================== */
 
 button {
-  background: #477a62;
+  background: #155b91;
   color: #ffffff;
-  border: 1px solid #477a62;
-  padding: 11px 18px;
-  border-radius: 7px;
+  border: 1px solid #155b91;
+  padding: 10px 17px;
+  border-radius: 6px;
   cursor: pointer;
+  font-family: inherit;
   font-size: 13px;
   font-weight: 600;
   margin: 4px;
-  transition: background 0.2s ease;
+  transition: background 0.2s ease,
+              border-color 0.2s ease,
+              transform 0.2s ease;
 }
 
 button:hover:not(:disabled) {
-  background: #365f4b;
-  border-color: #365f4b;
+  background: #10466f;
+  border-color: #10466f;
+  transform: translateY(-1px);
 }
 
 button:disabled {
-  background: #aebbb2;
-  border-color: #aebbb2;
+  background: #aab8c5;
+  border-color: #aab8c5;
   cursor: not-allowed;
 }
 
@@ -143,42 +177,44 @@ button:disabled {
 
 .summary-cards {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  margin-bottom: 25px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 24px;
 }
 
 .card {
   background: #ffffff;
-  padding: 23px;
-  border-radius: 12px;
-  border: 1px solid #e5e5df;
-  box-shadow: 0 3px 12px rgba(35, 45, 38, 0.035);
-  transition: transform 0.2s ease;
+  padding: 22px;
+  border: 1px solid #e1e8f0;
+  border-radius: 9px;
+  box-shadow: 0 3px 12px rgba(15, 40, 70, 0.035);
+  transition: border-color 0.2s ease,
+              transform 0.2s ease;
 }
 
 .card:hover {
-  transform: translateY(-3px);
+  border-color: #a9c8e2;
+  transform: translateY(-2px);
 }
 
 .card h3 {
-  color: #777f78;
-  font-size: 13px;
+  color: #718096;
+  font-size: 12px;
   font-weight: 600;
-  margin-top: 0;
+  margin: 0 0 13px;
 }
 
 .card p {
+  color: #155b91;
   font-size: 23px;
   font-weight: 700;
-  color: #477a62;
-  margin-bottom: 5px;
+  margin: 0 0 7px;
   overflow-wrap: anywhere;
 }
 
 .card small {
-  color: #89918a;
-  font-size: 12px;
+  color: #8a99a8;
+  font-size: 11px;
 }
 
 /* ==============================
@@ -188,42 +224,43 @@ button:disabled {
 .table-container {
   width: 100%;
   overflow-x: auto;
-  border-radius: 8px;
+  border-radius: 7px;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 15px;
+  margin-top: 14px;
   min-width: 650px;
   background: #ffffff;
 }
 
 thead {
-  background: #f0f2ed;
-  color: #343b35;
+  background: #edf3f8;
+  color: #17324d;
 }
 
 th,
 td {
-  padding: 14px;
+  padding: 13px 15px;
   text-align: left;
-  border-bottom: 1px solid #e9ece7;
+  border-bottom: 1px solid #e9eef4;
   white-space: nowrap;
 }
 
 th {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.3px;
 }
 
 td {
   font-size: 13px;
-  color: #555e57;
+  color: #536579;
 }
 
 tbody tr:hover {
-  background: #f8f9f6;
+  background: #f5f9fc;
 }
 
 /* ==============================
@@ -231,9 +268,31 @@ tbody tr:hover {
 ============================== */
 
 .error {
-  color: #c0392b;
+  color: #c03939;
   font-size: 13px;
   font-weight: 500;
+}
+
+/* ==============================
+   LOADING SPINNER
+============================== */
+
+.upload-spinner {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ==============================
@@ -242,7 +301,7 @@ tbody tr:hover {
 
 @media (max-width: 1000px) {
   .summary-cards {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -261,6 +320,7 @@ tbody tr:hover {
 
   .summary-cards {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .upload-section,
@@ -268,58 +328,14 @@ tbody tr:hover {
     padding: 18px;
   }
 
+  input[type="file"],
+  input[type="text"],
+  input[type="date"] {
+    width: 100%;
+    margin-right: 0;
+  }
+
   button {
     margin-top: 7px;
-  }
-}
-
-/* ==============================
-   UPLOAD STATUS INDICATORS
-============================== */
-
-.status {
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 14px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  margin-top: 10px;
-}
-
-.status-ready {
-  background: #eef0ed;
-  color: #626b63;
-}
-
-.status-processing {
-  background: #fff4dc;
-  color: #a66a12;
-}
-
-.status-success {
-  background: #e7f3eb;
-  color: #34734d;
-}
-
-.status-error {
-  background: #fcebea;
-  color: #b53d35;
-}
-.upload-spinner {
-  display: inline-block;
-  width: 13px;
-  height: 13px;
-  border: 2px solid rgba(255, 255, 255, 0.4);
-  border-top-color: #ffffff;
-  border-radius: 50%;
-  animation: spin 0.7s linear infinite;
-  margin-right: 8px;
-  vertical-align: middle;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
   }
 }
